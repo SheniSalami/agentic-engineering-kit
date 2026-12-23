@@ -9,6 +9,24 @@
             "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/hooks/key_guard.py\" --claude-hook"
           }
         ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/hooks/max_round_guard.py"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/hooks/plan_window_guard.py"
+          }
+        ]
       }
     ],
     "Stop": [

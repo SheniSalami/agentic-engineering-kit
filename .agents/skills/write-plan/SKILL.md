@@ -38,7 +38,7 @@ A plan that builds nothing writes `Kind: research` (or `decision`, `report`) on 
 3. **Write the ten parts** in plain words: short sentences, one fact each, common words, no file paths in the prose (paths go in tables or receipts). When a fact is missing, write the best assumption and log it as a question. Do not stop to ask.
 4. **Run the checks** from the repo root, until each passes:
    - `python3 tools/plan_page.py plans/<plan>.md --name "<their name>"`. It refuses (exit 2, the reason on one line) a plan with a part missing, extra or out of order, acceptance criteria that are not exactly five, or bad questions or level lines. Fix the plan and run it again. On exit 0 it writes `plans/<plan>.html`. Never edit the `.html` by hand.
-   - `python3 tools/plan_checks/check_assumptions.py plans/<plan>.md` and `python3 tools/plan_checks/check_step_kinds.py plans/<plan>.md`: each prints PASS or WARN. Fix each WARN.
+   - Then `python3 tools/plan_checks/run_checks.py plans/<plan>.md`: one PASS or WARN line per check (the assumptions in order; the flow table's Kind and Where). It never refuses. Fix each WARN, or name it to <their name>.
 5. **Test the page at phone width** (390 px), if you can open a browser: type in the notes box, reload, see the notes come back; press "Run the plan" and "Changes" and read the copied text. No sideways scroll.
 6. **Share the page.**
    - Your agent can make artifacts: publish `plans/<plan>.html` as a **private** artifact. For a new version, republish the same artifact.
@@ -47,7 +47,8 @@ A plan that builds nothing writes `Kind: research` (or `decision`, `report`) on 
 
 ## When <their name> answers
 
-- A message that starts with `RUN THE PLAN:` (the "Run the plan" button), or any other yes on the plan: do NOT build in this window. Take each recommended answer unless their notes say otherwise. Write their answers into the plan's Status line and questions. Make the page again and share the same page. Then use the handoff skill to write the handoff note: the state, the inputs, the decisions, the first exact step, and the rules that matter. Then tell <their name> it is safe to start a fresh window, and give them ONE message to paste there. Start no build, helper, deploy or spending before that.
+- A message that starts with `RUN THE PLAN:` (the "Run the plan" button), or any other yes on the plan: do NOT build in this window. Take each recommended answer unless their notes say otherwise. Write their answers into the plan's Status line and questions. Make the page again and share the same page. Then use the handoff skill to write the handoff note: the state, the inputs, the decisions, the first exact step, and the rules that matter. Then tell <their name> it is safe to start a fresh window, and give them ONE message to paste there. Start no build, helper, deploy or spending before that. In this window a guard refuses every file write outside `plans/` and the handoff note. It lifts only when <their name> writes the whole line "build in this window".
+- The paste-in message for the fresh window, and every builder brief, never starts a line with `RUN THE PLAN:`. That line is the person's yes, and the guard reads it. Quote it inside a sentence if you must name it.
 - A message that starts with `CHANGE THE PLAN:` (the "Changes" button): change the `.md`, run step 4 again, share the same page again, and send the link. Do not start any build.
 
 ## Do not
