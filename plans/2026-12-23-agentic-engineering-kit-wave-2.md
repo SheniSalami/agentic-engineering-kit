@@ -2,7 +2,7 @@
 
 > Kit copy: private names in the author's original are replaced with plain descriptions. The plan is otherwise unchanged.
 
-Status: APPROVED by Sheni (23 December 2026): RUN THE PLAN, every recommended answer, no notes. Also on 23 Dec: pointer skills in place of full copies. Wave 2 starts in a fresh window from the handoff note. Nothing in wave 2 is built yet.
+Status: APPROVED by Sheni (23 December 2026): RUN THE PLAN, every recommended answer, no notes. Also on 23 Dec: pointer skills in place of full copies. Wave 2 was built on 23 December 2026; all five acceptance criteria pass (see the size record).
 Governing map: planning_moc (the plan's shape) and verification_moc (rules A to J, made general for the kit).
 Verification level: minimum
 Maximum trigger: never (team only: the kit is a tool; no pilot user's request or data goes through it)
@@ -158,14 +158,14 @@ After each card: the private-data scan and gitleaks on the full history. No push
 
 | Card | Files changed | Lines changed | Rounds to green | Bugs found later | Note |
 |---|---|---|---|---|---|
-| A | | | | | |
-| B | | | | | |
-| C | | | | | |
-| D | | | | | |
-| E | | | | | |
-| F | | | | | |
-| G | | | | | |
-| H | | | | | |
+| A | 8 | 645 | 1 (grader found 3 bugs + gaps; fixed once; 25 tests) | 3 (by the grader) | Plus the cleaned wave 2 plan and the two-wave change in the first plan |
+| B | 53 | 4,457 | 1 (grader: PASS, 0 faults) | 0 | Eight skills + pointers + Stop hook |
+| C | 6 (+ settings) | in C/D/H total | 1 (PASS; live hooks proven) | 0 | Two guards |
+| D | 11 | C+D+H: 2,064 | 1 (PASS) | 0 | Plan page + checks |
+| E | 6 (CHECK_RULES, 4 rule notes, 1 map) | in F's total | 2 (grader: 1 fault, fixed) | 1 | Committed with F |
+| F | 83 (with E), +4 in fixes | 1,330 | 2 (grader: 2 faults, fixed) | 2 | 70 notes, 9 maps, INDEX, AUDIT (66 rows) |
+| G | 92 + 6 in fixes | 7,647 + fixes | 2 (grader: 1 fault, licence list; fixed with a build check) | 1 | 15 parts, DESIGN.md, contrast + parts checks, gallery |
+| H | 1 | in C/D/H total | 1 (PASS; one credit line moved) | 0 | Tools guide page |
 
 ## Acceptance criteria (definition of done)
 
