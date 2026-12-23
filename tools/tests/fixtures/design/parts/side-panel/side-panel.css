@@ -1,0 +1,50 @@
+/* part: side-panel */
+.part-side-panel__scrim { position: fixed; inset: 0; background: var(--color-scrim); opacity: 0.5; z-index: 40; }
+.part-side-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: min(400px, 100vw);
+  padding: var(--space-xl);
+  overflow-y: auto;
+  background: var(--color-surface-raised);
+  color: var(--color-on-surface);
+  border-left: 1px solid var(--color-divider);
+  box-shadow: 0 0 32px color-mix(in srgb, var(--color-scrim) 24%, transparent);
+  z-index: 50;
+  animation: part-side-panel-in var(--motion-surface-enter);
+}
+.part-side-panel[data-side="start"] { right: auto; left: 0; border-left: 0; border-right: 1px solid var(--color-divider); }
+.part-side-panel[data-size="lg"] { width: min(640px, 100vw); }
+.part-side-panel__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-md); }
+.part-side-panel__title { margin: 0; font-size: var(--text-headline-sm-size); font-weight: var(--text-headline-sm-weight); }
+.part-side-panel__description { margin: 0; color: var(--color-on-surface-muted); font-size: var(--text-body-sm-size); }
+.part-side-panel__close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-on-surface);
+  cursor: pointer;
+}
+.part-side-panel__body { flex: 1; min-height: 0; }
+.part-side-panel__footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-sm); padding-top: var(--space-md); border-top: 1px solid var(--color-divider); }
+.part-side-panel__error { margin: 0; color: var(--color-error); font-size: var(--text-body-sm-size); font-weight: 600; }
+.part-side-panel__close:focus-visible,
+.part-side-panel:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.part-side-panel[data-error] .part-side-panel__head { border-bottom: 2px solid var(--color-error); padding-bottom: var(--space-sm); }
+.part-side-panel[data-disabled] .part-side-panel__body { color: var(--color-on-disabled); pointer-events: none; }
+@keyframes part-side-panel-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .part-side-panel { animation: none; } }

@@ -1,0 +1,45 @@
+/* part: switch */
+.part-switch { display: grid; gap: var(--space-xs); }
+.part-switch__row { position: relative; display: flex; align-items: center; gap: var(--space-sm); }
+/* Inside a form, Radix adds a hidden input (no opacity, no pointer, aria-hidden) moved left
+   by its own width; keep it inside the row so it never reaches past the screen's edge. */
+.part-switch__row > input { transform: none !important; }
+.part-switch__track {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 24px;
+  padding: 0;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-secondary);
+  cursor: pointer;
+  transition: background-color var(--motion-state-change);
+}
+.part-switch__thumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  background: var(--color-on-secondary);
+  transform: translateX(3px);
+  transition: transform var(--motion-state-change);
+}
+.part-switch__track[data-state="checked"] { background: var(--color-primary); border-color: var(--color-primary); }
+.part-switch__track[data-state="checked"] .part-switch__thumb { background: var(--color-on-primary); transform: translateX(20px); }
+.part-switch__label { color: var(--color-on-surface); font-size: var(--text-body-md-size); cursor: pointer; }
+.part-switch__error { margin: 0; color: var(--color-error); font-size: var(--text-body-sm-size); font-weight: 600; }
+.part-switch__track:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.part-switch__track[aria-invalid="true"] { border-color: var(--color-error); }
+.part-switch__track:disabled,
+.part-switch__track[data-disabled] {
+  border-color: var(--color-on-disabled);
+  background: var(--color-disabled);
+  cursor: not-allowed;
+}
+.part-switch__track:disabled .part-switch__thumb { background: var(--color-on-disabled); }
+.part-switch[data-disabled] .part-switch__label { color: var(--color-on-disabled); cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .part-switch__track, .part-switch__thumb { transition: none; } }

@@ -1,0 +1,24 @@
+/* Layout for the recipes. Only role tokens and layout here; the parts bring their own look. */
+.recipe { display: grid; gap: var(--space-lg); min-width: 0; color: var(--color-on-surface); }
+.recipe-board {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-sm);
+}
+.recipe-board__column { flex: 0 0 280px; scroll-snap-align: start; display: grid; gap: var(--space-sm); align-content: start; }
+.recipe-board__items { display: grid; gap: var(--space-sm); }
+@media (max-width: 560px) {
+  .recipe-board { flex-direction: column; overflow-x: visible; scroll-snap-type: none; }
+  .recipe-board__column { flex: none; }
+}
+.recipe-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.recipe-muted { margin: 0; color: var(--color-on-surface-muted); font-size: var(--text-body-sm-size); }
+.recipe-title { margin: 0; font-size: var(--text-body-md-size); font-weight: 600; }
+.recipe-numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: var(--space-md); }
+.recipe-form { display: grid; gap: var(--space-lg); max-width: 560px; }
+.recipe-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.recipe-fields { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-sm) var(--space-lg); margin: 0; }
+.recipe-fields dt { color: var(--color-on-surface-muted); font-size: var(--text-body-sm-size); }
+.recipe-fields dd { margin: 0; }

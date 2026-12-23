@@ -10,3 +10,5 @@ __pycache__/
 !.env.example
 # Agent team notes (the agent-team skill keeps them here; they stay on this computer)
 .team/
+# Node packages for rebuilding the design gallery
+node_modules/

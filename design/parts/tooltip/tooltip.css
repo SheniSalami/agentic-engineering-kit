@@ -1,0 +1,17 @@
+/* part: tooltip */
+.part-tooltip {
+  max-width: min(280px, calc(100vw - 32px));
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: var(--color-on-surface);
+  color: var(--color-surface);
+  font-size: var(--text-body-sm-size);
+  line-height: var(--text-body-sm-line);
+  z-index: 60;
+}
+.part-tooltip:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.part-tooltip[data-error] { background: var(--color-error); color: var(--color-on-error); }
+.part-tooltip[data-disabled] { background: var(--color-disabled); color: var(--color-on-disabled); }

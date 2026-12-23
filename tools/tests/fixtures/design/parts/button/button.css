@@ -1,0 +1,55 @@
+/* part: button. Colour roles: see the parts map in DESIGN.md. */
+.part-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  height: 40px;
+  padding: 0 var(--space-lg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--text-label-md-family);
+  font-size: var(--text-label-md-size);
+  font-weight: var(--text-label-md-weight);
+  line-height: var(--text-label-md-line);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--motion-state-change), border-color var(--motion-state-change);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.part-button:hover { filter: brightness(1.08); }
+.part-button[data-variant="secondary"] {
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+  border-color: var(--color-border);
+}
+.part-button[data-variant="ghost"] {
+  background: transparent;
+  color: var(--color-primary);
+}
+.part-button[data-variant="danger"] {
+  background: var(--color-error);
+  color: var(--color-on-error);
+}
+.part-button[data-size="sm"] { height: 32px; padding: 0 var(--space-md); font-size: var(--text-body-sm-size); }
+.part-button[data-size="lg"] { height: 48px; padding: 0 var(--space-xl); font-size: var(--text-body-md-size); }
+.part-button[data-size="icon"] { width: 40px; padding: 0; }
+.part-button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.part-button[data-error] {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 1px var(--color-error);
+}
+.part-button:disabled,
+.part-button[aria-disabled="true"] {
+  background: var(--color-disabled);
+  color: var(--color-on-disabled);
+  border-color: transparent;
+  box-shadow: none;
+  filter: none;
+  cursor: not-allowed;
+}

@@ -1,0 +1,16 @@
+/* The gallery page's own layout. Only role tokens and layout. */
+html, body { margin: 0; background: var(--color-surface); color: var(--color-on-surface); }
+body { font-family: var(--text-body-md-family); font-size: var(--text-body-md-size); line-height: var(--text-body-md-line); }
+.gallery { box-sizing: border-box; display: grid; gap: var(--space-xxl); max-width: 1120px; margin: 0 auto; padding: var(--space-xl) var(--space-lg) var(--space-xxl); }
+.gallery-part { display: grid; gap: var(--space-md); min-width: 0; padding-top: var(--space-lg); border-top: 1px solid var(--color-divider); }
+.gallery-part__name { margin: 0; font-size: var(--text-headline-sm-size); font-weight: var(--text-headline-sm-weight); }
+.gallery-part__body { display: grid; gap: var(--space-lg); min-width: 0; }
+.gallery-note { margin: 0; color: var(--color-on-surface-muted); font-size: var(--text-body-sm-size); }
+.gallery-strong { margin: 0 0 var(--space-xs); font-weight: 600; }
+.gallery-error { color: var(--color-error); font-size: var(--text-body-sm-size); font-weight: 600; }
+.gallery-line { display: grid; grid-template-columns: 88px 1fr; gap: var(--space-md); align-items: center; min-width: 0; }
+.gallery-line__label { color: var(--color-on-surface-muted); font-size: var(--text-label-sm-size); font-weight: var(--text-label-sm-weight); }
+.gallery-line__items { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); min-width: 0; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--space-lg); }
+.gallery-recipes { margin: 0; font-size: var(--text-headline-md-size); font-weight: var(--text-headline-md-weight); }
+@media (max-width: 520px) { .gallery-line { grid-template-columns: 1fr; gap: var(--space-xs); } }

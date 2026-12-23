@@ -1,0 +1,40 @@
+/* part: checkbox */
+.part-checkbox { display: grid; gap: var(--space-xs); }
+.part-checkbox__row { position: relative; display: flex; align-items: center; gap: var(--space-sm); }
+/* Inside a form, Radix adds a hidden input (no opacity, no pointer, aria-hidden) moved left
+   by its own width; keep it inside the row so it never reaches past the screen's edge. */
+.part-checkbox__row > input { transform: none !important; }
+.part-checkbox__box {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  cursor: pointer;
+}
+.part-checkbox__box[data-state="checked"],
+.part-checkbox__box[data-state="indeterminate"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.part-checkbox__mark { display: grid; place-items: center; }
+.part-checkbox__label { color: var(--color-on-surface); font-size: var(--text-body-md-size); cursor: pointer; }
+.part-checkbox__error { margin: 0; color: var(--color-error); font-size: var(--text-body-sm-size); font-weight: 600; }
+.part-checkbox__box:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.part-checkbox__box[aria-invalid="true"] { border-color: var(--color-error); box-shadow: 0 0 0 1px var(--color-error); }
+.part-checkbox__box:disabled,
+.part-checkbox__box[data-disabled] {
+  border-color: var(--color-on-disabled);
+  background: var(--color-disabled);
+  color: var(--color-on-disabled);
+  cursor: not-allowed;
+}
+.part-checkbox[data-disabled] .part-checkbox__label { color: var(--color-on-disabled); cursor: not-allowed; }

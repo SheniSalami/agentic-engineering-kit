@@ -1,0 +1,26 @@
+/* part: card */
+.part-card {
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  color: var(--color-on-surface);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+.part-card[data-variant="raised"] { box-shadow: 0 2px 8px color-mix(in srgb, var(--color-scrim) 10%, transparent); }
+.part-card[data-variant="sunken"] { background: var(--color-surface-sunken); border-color: transparent; }
+.part-card[data-padding="lg"] { padding: var(--space-xl); }
+.part-card[data-pressable] { width: 100%; cursor: pointer; }
+.part-card[data-pressable]:hover { border-color: var(--color-on-surface-muted); }
+.part-card__error { margin: 0 0 var(--space-sm); color: var(--color-error); font-size: var(--text-body-sm-size); font-weight: 600; }
+.part-card:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.part-card[data-error] { border-color: var(--color-error); }
+.part-card[data-disabled] { color: var(--color-on-disabled); cursor: not-allowed; }

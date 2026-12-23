@@ -1,0 +1,28 @@
+/* part: badge */
+.part-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  height: 22px;
+  padding: 0 var(--space-sm);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+  font-family: inherit;
+  font-size: var(--text-label-sm-size);
+  font-weight: var(--text-label-sm-weight);
+  white-space: nowrap;
+}
+button.part-badge { cursor: pointer; }
+.part-badge[data-variant="accent"] { background: var(--color-accent); color: var(--color-on-accent); }
+.part-badge[data-variant="success"] { background: var(--color-success); color: var(--color-on-success); }
+.part-badge[data-variant="warning"] { background: var(--color-warning); color: var(--color-on-warning); }
+.part-badge[data-variant="error"],
+.part-badge[data-error] { background: var(--color-error); color: var(--color-on-error); }
+.part-badge:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.part-badge:disabled,
+.part-badge[data-disabled] { background: var(--color-disabled); color: var(--color-on-disabled); cursor: not-allowed; }

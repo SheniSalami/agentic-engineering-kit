@@ -1,0 +1,51 @@
+/* part: table-row (with its table) */
+.part-table {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+}
+.part-table__table { width: 100%; border-collapse: collapse; font-size: var(--text-body-sm-size); }
+.part-table__caption {
+  padding: var(--space-md) var(--space-lg);
+  color: var(--color-on-surface);
+  font-size: var(--text-headline-sm-size);
+  font-weight: var(--text-headline-sm-weight);
+  text-align: start;
+}
+.part-table-row { background: var(--color-surface-raised); color: var(--color-on-surface); }
+.part-table-row[data-head] { background: var(--color-surface-sunken); }
+.part-table-row__head {
+  padding: var(--space-sm) var(--space-lg);
+  color: var(--color-on-surface-muted);
+  font-size: var(--text-label-sm-size);
+  font-weight: var(--text-label-sm-weight);
+  text-align: start;
+  white-space: nowrap;
+}
+.part-table-row__cell {
+  height: 44px;
+  padding: 0 var(--space-lg);
+  border-top: 1px solid var(--color-divider);
+  white-space: nowrap;
+}
+.part-table-row[data-density="sm"] .part-table-row__cell { height: 36px; }
+.part-table-row__cell[data-muted] { color: var(--color-on-surface-muted); }
+.part-table-row[data-pressable] { cursor: pointer; }
+.part-table-row[data-pressable]:hover { background: var(--color-surface-sunken); }
+.part-table-row[aria-selected="true"] { background: var(--color-accent); color: var(--color-on-accent); }
+.part-table-row[aria-selected="true"] .part-table-row__cell[data-muted] { color: var(--color-on-accent); }
+.part-table:focus-visible,
+.part-table-row:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.part-table-row[data-error] .part-table-row__cell:first-child { box-shadow: inset 3px 0 0 var(--color-error); }
+.part-table-row[data-disabled] { color: var(--color-on-disabled); cursor: not-allowed; }
+@media (max-width: 560px) {
+  /* On a phone the cells wrap, so a table of a few columns fits the screen. A wider table
+     still scrolls inside its own box, never the page. */
+  .part-table-row__cell, .part-table-row__head { white-space: normal; overflow-wrap: anywhere; padding: var(--space-sm); }
+  .part-table__caption { padding: var(--space-md) var(--space-sm); }
+}
