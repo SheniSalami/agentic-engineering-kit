@@ -20,7 +20,7 @@ Kinds and their minimum ratio (WCAG 2.2 AA, success criteria 1.4.3 and 1.4.11):
 It FAILS, naming the pair, the mode and the ratio, when:
   - a pair is below its minimum, in light or in dark (the exact ratio is compared, never a
     rounded one);
-  - a role in a pair has no value in light or in dark;
+  - a role in a pair has no value in light or in dark (an exempt pair too);
   - a colour role is in no pair (so a new role can not slip past the check);
   - a value is not a 6-digit or 3-digit hex colour (no alpha: a see-through colour has no
     fixed contrast).
@@ -102,6 +102,12 @@ def check_text(text):
         fg_role, bg_role, kind, reason = m.groups()
         covered.update([fg_role, bg_role])
         if kind == "exempt":
+            # Exempt from the ratio only: its roles still need a light and a dark value.
+            for mode in ("light", "dark"):
+                for role in (fg_role, bg_role):
+                    if modes[mode].get(role) is None:
+                        out.append("FAIL %s %s: the role %s has no %s value" % (mode, name, role, mode))
+                        bad += 1
             if not (reason or "").strip():
                 out.append("FAIL pair %s: an exempt pair needs its reason after a colon" % name)
                 bad += 1

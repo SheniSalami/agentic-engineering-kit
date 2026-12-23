@@ -4,14 +4,58 @@ The parts are new work under the kit's MIT licence. They call these open librari
 which the person installs with `npm install` in this folder (versions pinned in
 `package.json`). `gallery.html` holds a bundled copy of them, so this notice travels with it.
 
-| Package | Licence | Copyright |
-|---|---|---|
-| react, react-dom, scheduler | MIT | Copyright (c) Meta Platforms, Inc. and affiliates |
-| @radix-ui/react-* (Checkbox, Dialog, DropdownMenu, Select, Slot, Switch, Tabs, Tooltip, and their helpers) | MIT | Copyright (c) 2022 WorkOS |
-| @floating-ui/core, dom, react-dom, utils | MIT | Copyright (c) 2021-present Floating UI contributors |
-| react-remove-scroll, react-remove-scroll-bar, react-style-singleton, use-callback-ref, use-sidecar, get-nonce | MIT | Copyright (c) 2017-2025 Anton Korzunov |
-| detect-node-es | MIT | Copyright (c) 2017 Ilya Kantor |
-| tslib | 0BSD | Copyright (c) Microsoft Corporation |
+One row per package in the bundle. `tools/build_gallery.py` reads esbuild's list of what it
+bundled and refuses to build when a package has no row, when a version or licence differs,
+or when a copyright holder named anywhere in the package is missing from its row.
+
+| Package | Version | Licence | Copyright |
+|---|---|---|---|
+| @floating-ui/core | 1.8.1 | MIT | Copyright (c) 2021-present Floating UI contributors |
+| @floating-ui/dom | 1.8.1 | MIT | Copyright (c) 2021-present Floating UI contributors |
+| @floating-ui/react-dom | 2.1.10 | MIT | Copyright (c) 2021-present Floating UI contributors |
+| @floating-ui/utils | 0.2.13 | MIT | Copyright (c) 2021-present Floating UI contributors |
+| @radix-ui/react-arrow | 1.1.20 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-checkbox | 1.4.4 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-collection | 1.2.3 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-compose-refs | 1.1.7 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-context | 1.3.2 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-dialog | 1.3.4 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-direction | 1.2.2 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-dismissable-layer | 1.2.4 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-dropdown-menu | 2.2.4 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-focus-guards | 1.2.2 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-focus-scope | 1.3.4 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-id | 1.1.6 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-menu | 2.2.4 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-popper | 1.4.3 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-portal | 1.2.3 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-presence | 1.1.13 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-primitive | 2.2.3 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-roving-focus | 1.2.4 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-select | 2.4.4 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-slot | 1.5.3 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-switch | 1.4.4 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-tabs | 1.2.4 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-tooltip | 1.4.4 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-use-callback-ref | 1.1.7 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-use-controllable-state | 1.3.3 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-use-effect-event | 0.0.7 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-use-is-hydrated | 0.1.5 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-use-layout-effect | 1.1.6 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-use-size | 1.1.7 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/react-visually-hidden | 1.2.16 | MIT | Copyright (c) 2022 WorkOS |
+| @radix-ui/utils | 0.0.5 | MIT | Copyright (c) 2022 WorkOS; holds a fork of aria-hidden, Copyright (c) 2017 Anton Korzunov (MIT), and code lifted from Ariakit, Copyright (c) AriaKit (MIT) |
+| detect-node-es | 1.1.0 | MIT | Copyright (c) 2017 Ilya Kantor |
+| get-nonce | 1.0.1 | MIT | Copyright (c) 2020 Anton Korzunov |
+| react | 19.3.1 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. |
+| react-dom | 19.3.1 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates.; the package also holds MurmurHash3, Copyright (c) 2011 Gary Court (MIT), in its server files only, which this bundle does not use |
+| react-remove-scroll | 2.7.2 | MIT | Copyright (c) 2017 Anton Korzunov |
+| react-remove-scroll-bar | 2.3.9 | MIT | Copyright (c) 2025 Anton Korzunov |
+| react-style-singleton | 2.2.3 | MIT | Copyright (c) 2017 Anton Korzunov |
+| scheduler | 0.28.0 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. |
+| tslib | 2.9.1 | 0BSD | Copyright (c) Microsoft Corporation. |
+| use-callback-ref | 1.3.3 | MIT | Copyright (c) 2017 Anton Korzunov |
+| use-sidecar | 1.1.3 | MIT | Copyright (c) 2017 Anton Korzunov |
 
 Build tools only (not in any page): esbuild (MIT), TypeScript (Apache-2.0).
 

@@ -93,6 +93,11 @@ class PlantedFaults(unittest.TestCase):
         bad, failed = fails(text)
         self.assertTrue(any("on-warning has no dark value" in x for x in failed), failed)
 
+    def test_exempt_role_with_no_dark_value_fails(self):
+        text = plant('    scrim: "#000000"\n', '')
+        bad, failed = fails(text)
+        self.assertTrue(any(x == "FAIL dark scrim-layer: the role scrim has no dark value" for x in failed), failed)
+
     def test_role_in_no_pair_fails(self):
         text = plant('    scrim: "#0B0D12"\n', '    scrim: "#0B0D12"\n    highlight: "#FFEE00"\n')
         text = plant('    scrim: "#000000"\n', '    scrim: "#000000"\n    highlight: "#665500"\n', text)
