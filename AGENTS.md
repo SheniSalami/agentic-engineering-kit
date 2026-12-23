@@ -13,7 +13,7 @@ This file is the shared rules file. Claude Code reads it through CLAUDE.md. Code
 6. No keys, passwords or tokens in any file. The key guard refuses a commit that holds one.
 7. After each wave of a plan, make the "<plan name> - Wave <n>: What went down" page with the wave-report skill.
 8. Put each lesson and each rule in the notes folder (`context-management/`) with the zettel skill. Read `context-management/INDEX.md` before a change, then only the notes you need.
-9. Check each card at the minimum level, with the check rules A to J and the verification skill.
+9. Check each card at the minimum level, with the check rules A to J (`context-management/CHECK_RULES.md`) and the verification skill.
 10. Talk to the person in plain words: one fact per sentence, short sentences, common words.
 
 ## Skills
