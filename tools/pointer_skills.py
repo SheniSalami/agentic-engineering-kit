@@ -73,8 +73,12 @@ def front_matter(text: str, where: str) -> Dict[str, str]:
             joined = (" " if value.strip().startswith(">") else "\n").join(b for b in block if b)
             out[key] = joined.strip()
             continue
-        out[key] = _unquote(value)
         i += 1
+        # A plain or quoted value may go on over indented lines (YAML joins them with spaces).
+        while i < end and lines[i].startswith((" ", "\t")) and lines[i].strip():
+            value = value.rstrip() + " " + lines[i].strip()
+            i += 1
+        out[key] = _unquote(value)
     return out
 
 
@@ -149,8 +153,8 @@ def check(root: Path) -> List[str]:
             problems.append(f"{rel}: name is '{meta.get('name')}', shared skill is '{name}'")
         if " ".join(meta.get("description", "").split()) != desc:
             problems.append(f"{rel}: description differs from .agents/skills/{name}/SKILL.md")
-        if POINTER_LINE.format(name=name) not in read_text(path):
-            problems.append(f"{rel}: the line '{POINTER_LINE.format(name=name)}' is missing")
+        if read_text(path) != pointer_text(name, desc):
+            problems.append(f"{rel}: differs from the pointer that make writes (a pointer holds only name, description and the read line)")
     claude_dir = root / CLAUDE
     if claude_dir.is_dir():
         for path in sorted(claude_dir.glob("*/SKILL.md")):

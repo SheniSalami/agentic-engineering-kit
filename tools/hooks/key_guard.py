@@ -37,17 +37,19 @@ PATTERNS: List[Tuple[str, "re.Pattern[str]"]] = [
     ("Stripe key", re.compile(r"\b(?:sk|rk)_live_[A-Za-z0-9]{16,}")),
     ("Google API key", re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b")),
     ("JSON web token", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}")),
+    ("password inside a link", re.compile(r"\b[a-z][a-z0-9+.-]*://[^\s:/@<>${}]+:[^\s/@<>${}]{6,}@", re.I)),
     ("Supabase or service key", re.compile(r"\bsb_secret_[A-Za-z0-9_-]{20,}")),
     ("password or secret in a setting", re.compile(
-        r"(?i)\b(?:api[_-]?key|secret|token|password|passwd|access[_-]?key|private[_-]?key|client[_-]?secret)"
-        r"[\"']?\s*[:=]\s*[\"']?(?=[A-Za-z0-9+/_\-.]*[0-9])(?=[A-Za-z0-9+/_\-.]*[A-Za-z])[A-Za-z0-9+/_\-.]{20,}")),
+        r"(?i)(?<![A-Za-z0-9])(?:api[_-]?key|secret|token|password|passwd|pwd|access[_-]?key|private[_-]?key|client[_-]?secret)"
+        r"[A-Za-z0-9_-]*[\"']?\s*[:=]\s*[\"']?(?=[A-Za-z0-9+/_\-.]*[0-9])(?=[A-Za-z0-9+/_\-.]*[A-Za-z])[A-Za-z0-9+/_\-.]{20,}")),
 ]
 
 
 def find_keys(text: str) -> List[Tuple[int, str]]:
     """Return (line number, kind) for each line that looks like it holds a key."""
     hits: List[Tuple[int, str]] = []
-    for n, line in enumerate(text.replace("\r\n", "\n").split("\n"), 1):
+    text = text.replace("\x00", "")  # UTF-16 text (as old Windows tools write it) reads as ASCII
+    for n, line in enumerate(text.replace("\r\n", "\n").replace("\r", "\n").split("\n"), 1):
         if ALLOW_MARK in line:
             continue
         for kind, pat in PATTERNS:
@@ -59,22 +61,29 @@ def find_keys(text: str) -> List[Tuple[int, str]]:
 
 def staged_added_lines() -> List[Tuple[str, int, str]]:
     """(file, line number in the new file, text) for every added line in the staged diff."""
-    out = subprocess.run(["git", "diff", "--cached", "-U0", "--no-color", "--no-ext-diff", "--text"],
-                         capture_output=True, text=True, encoding="utf-8", errors="replace")
+    out = subprocess.run(["git", "diff", "--cached", "-U0", "--no-color", "--no-ext-diff", "--text",
+                          "--no-renames", "--src-prefix=a/", "--dst-prefix=b/"], capture_output=True)
     if out.returncode != 0:
-        raise RuntimeError(out.stderr.strip() or "git diff --cached failed")
+        raise RuntimeError(out.stderr.decode("utf-8", "replace").strip() or "git diff --cached failed")
     result: List[Tuple[str, int, str]] = []
     path: Optional[str] = None
     line_no = 0
-    for raw in out.stdout.split("\n"):
-        if raw.startswith("+++ "):
+    in_header = False
+    # Split on LF only: a lone CR inside a line must not end the line.
+    for raw_b in out.stdout.split(b"\n"):
+        raw = raw_b.decode("utf-8", "replace")
+        if raw.startswith("diff --git "):
+            in_header, path = True, None
+        elif in_header and raw.startswith("+++ "):
             target = raw[4:]
             path = None if target == "/dev/null" else (target[2:] if target.startswith("b/") else target)
         elif raw.startswith("@@"):
+            in_header = False
             m = re.search(r"\+(\d+)", raw)
             line_no = int(m.group(1)) if m else 0
-        elif raw.startswith("+") and path is not None:
-            result.append((path, line_no, raw[1:]))
+        elif not in_header and raw.startswith("+") and path is not None:
+            for part in raw[1:].split("\r"):
+                result.append((path, line_no, part))
             line_no += 1
     return result
 
@@ -85,10 +94,12 @@ def check_staged() -> int:
         for _, kind in find_keys(text):
             problems.append(f"{path}:{n}: looks like a {kind}")
     if shutil.which("gitleaks"):
-        g = subprocess.run(["gitleaks", "git", "--staged", "--no-banner", "--redact", "--log-level", "error"],
+        g = subprocess.run(["gitleaks", "git", "--staged", "--no-banner", "--redact", "-v"],
                            capture_output=True, text=True)
         if g.returncode == 1:
-            problems.append("gitleaks found a secret in the staged changes (run: gitleaks git --staged -v)")
+            found = re.findall(r"^File:\s+(\S.*)$\n(?:.*\n)*?^Line:\s+(\d+)", g.stdout + g.stderr, re.M)
+            where = ", ".join(f"{f}:{n}" for f, n in found) or "the staged changes"
+            problems.append(f"gitleaks found a secret in {where}")
     if problems:
         print("Key guard: commit refused.")
         for p in problems:
