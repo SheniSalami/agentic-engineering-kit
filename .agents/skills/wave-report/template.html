@@ -1,0 +1,169 @@
+<!-- Wave report template. The words are a real example (wave 1 of the kit). Keep the markup; replace every word. Check: python3 scripts/check_wave_report.py <page> -->
+<title>Agentic Engineering Kit - Wave 1: What went down</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="A one-page status report for one wave of a plan. It has four coloured bands: the bottom line, what is done, what comes next, and the sign-ins and clicks needed from the owner.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{color-scheme:light dark;
+--b1:light-dark(#0b1433,#070d24);--i1:#f3f5ff;--a1:#f7e463;
+--b2:light-dark(#ffffff,#0f1626);--i2:light-dark(#0b1433,#e8ecfa);--a2:light-dark(#00875a,#3ddc97);--l2:light-dark(#e3e7f3,#243049);
+--b3:light-dark(#fbefb0,#2b2508);--i3:light-dark(#2a2205,#fbefb0);--a3:light-dark(#7a5b00,#f7e463);--l3:light-dark(#e8d77c,#4a4012);
+--b4:light-dark(#b3301b,#5a170c);--i4:#fff6f2;--a4:#ffd9c9;
+--w:light-dark(#9a6a00,#f7c948);--x:light-dark(#5b6478,#9aa3b8);--f:light-dark(#b3301b,#ff8a73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--b1);color:var(--i2);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:820px;margin:0 auto}
+h1,h2,h3{line-height:1.12;margin:0 0 16px;font-weight:800;overflow-wrap:anywhere}
+h1{font-size:clamp(28px,7vw,46px)}
+h2{font-size:clamp(22px,4.6vw,32px)}
+h3{font-size:19px;margin:0 0 8px}
+p{margin:0 0 12px}
+ol{margin:0 0 12px;padding-left:22px}li{margin:0 0 8px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:14px}
+#bluf{background:var(--b1);color:var(--i1);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+#bluf .tag{background:var(--a1);color:#0b1433}
+#bluf h2{color:var(--a1)}
+#bluf .big{font-size:clamp(17px,3.4vw,21px);line-height:1.45}
+#done{background:var(--b2);color:var(--i2)}
+#done .tag{background:var(--a2);color:light-dark(#fff,#062016)}
+#next{background:var(--b3);color:var(--i3)}
+#next .tag{background:var(--a3);color:light-dark(#fff,#2a2205)}
+#next li{border-top:1px solid var(--l3);padding-top:8px}
+#need{background:var(--b4);color:var(--i4)}
+#need .tag{background:var(--i4);color:#8a2412}
+/* What is done: one short line per row; tap it for the proof */
+.rows{border-top:1px solid var(--l2)}
+.rows details{border-bottom:1px solid var(--l2)}
+.rows summary{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:48px;padding:10px 0;cursor:pointer;list-style:none}
+.rows summary::-webkit-details-marker{display:none}
+.rows summary::before{content:"\25B8";font-size:14px;opacity:.6;transition:transform .15s}
+.rows details[open] summary::before{transform:rotate(90deg)}
+.status{font-weight:700;font-size:14px;white-space:nowrap;color:var(--a2)}
+.status.waiting{color:var(--w)}.status.not-tested{color:var(--x)}.status.failed{color:var(--f)}
+.proof{padding:0 0 14px 28px;font-size:15px}
+.proof p{margin:0 0 8px}
+/* What I need from you: one box per action */
+.ask{background:rgba(0,0,0,.18);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.ask h3{color:var(--a4)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere}
+pre.paste{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:rgba(0,0,0,.3);color:#fff;padding:10px 12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 10px;user-select:all;-webkit-user-select:all}
+.see{font-size:15px;opacity:.95}
+.see::before{content:"You should see: ";font-weight:700}
+.receipts{font-size:13px;margin-top:24px}
+.receipts summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.receipts ul{padding-left:18px;margin:0}
+.receipts li{overflow-wrap:anywhere}
+</style>
+
+<section id="bluf" class="band"><div class="in">
+<span class="tag">1 · Bottom line</span>
+<h1>Agentic Engineering Kit - Wave 1: What went down</h1>
+<h2>Wave 1 is mostly done, and one sign-in and two screenshots from you close it.</h2>
+<p class="big">The kit has a clean new history. The private-data scan and the secret scan pass on it. Both scans fail on planted test data, as they must.</p>
+<p class="big">Claude and Codex both read the shared rules file. Codex also reads the shared skills folder. Claude does not, so the installer copies the skills into Claude's own folder.</p>
+<p class="big">Agent teams work in both apps, in different ways. In the Claude app, the lead suggests tasks and you start each one. In Codex, the lead starts its own helpers.</p>
+<p class="big">Pi and Hermes are not tested for now (your word, 23 Dec). They get tested before the kit goes public.</p>
+</div></section>
+
+<section id="done" class="band"><div class="in">
+<span class="tag">2 · What is done</span>
+<h2>Every wave 1 job is done and proven by a test, except Grok, Pi and Hermes</h2>
+<div class="rows">
+<details><summary><span>The kit has its own new git history.</span><span class="status">Done</span></summary>
+<div class="proof"><p>Nothing came from the client app's history. Nothing is on GitHub yet.</p></div></details>
+
+<details><summary><span>The first plan is in the kit, with private names removed.</span><span class="status">Done</span></summary>
+<div class="proof"><p>11 lines were changed: private names became plain words. Your original stays private.</p></div></details>
+
+<details><summary><span>The private-data scan catches every planted fault.</span><span class="status">Done</span></summary>
+<div class="proof"><p>It is kept outside the kit. It fails on unknown links, emails, domains, home paths, private ports, unchecked images and 512 names.</p>
+<p>A script built the name list from the raw sources. The sources are the client folders, the app repo, the memory notes and the team files.</p>
+<p>Planted test: 15 planted faults, 15 caught. Clean lines ("gps tracker", "localhost:3000") were not flagged. The kit itself: 0 hits.</p></div></details>
+
+<details><summary><span>The secret scan finds no leaks in the kit's full history.</span><span class="status">Done</span></summary>
+<div class="proof"><p>The scan is gitleaks. A fake key that was put in and then taken out of a test repo was still found.</p></div></details>
+
+<details><summary><span>The Codex and Grok command lines and Pi are installed.</span><span class="status">Done</span></summary>
+<div class="proof"><p>Each one came from its official source, at a fixed version. The Codex app is now part of the ChatGPT app, which is already on the Mac.</p></div></details>
+
+<details><summary><span>Claude and Codex both read the shared rules file.</span><span class="status">Done</span></summary>
+<div class="proof"><p>Each run uses a new random phrase that is not in the question, and the file tools are off. A trap phrase catches an agent that reads files.</p>
+<p>A test run where the agent could read files did set off the trap.</p>
+<p>Claude reads the rules file, but not the shared skills folder. With a copy of the skills, it reads them. Codex reads both. Same result 3 times out of 3.</p></div></details>
+
+<details><summary><span>Codex starts helper agents from the command line.</span><span class="status">Done</span></summary>
+<div class="proof"><p>When asked, Codex started two helpers inside its own session, and both answered. This does not show nested sessions in an app sidebar. Your screenshots answer that.</p></div></details>
+
+<details><summary><span>The agent team works in the Claude app.</span><span class="status">Done</span></summary>
+<div class="proof"><p>The lead suggested two tasks. You started each one. Each session says "Started by Claude from" the lead, and the lead got both answers back.</p></div></details>
+
+<details><summary><span>The agent team works in the ChatGPT app (Codex).</span><span class="status">Done</span></summary>
+<div class="proof"><p>The lead started two helpers itself. The chat showed each one start and finish, and the lead reported ALPHA and BRAVO.</p></div></details>
+
+<details><summary><span>A fresh agent checked wave 1 and passed all 7 checks.</span><span class="status">Done</span></summary>
+<div class="proof"><p>I did not grade my own work. The 7 checks: new history, scan pass, planted faults caught, secret scan, a read of every kit file, the rules test, the tool sources.</p>
+<p>It found 10 weak spots where a test could pass when it should fail. I fixed 6 of them. The other 4 are in the decisions file.</p>
+<p>Still open: the rules test ran with my settings, not on a clean computer. The clean-computer test is part of wave 3.</p></div></details>
+
+<details><summary><span>I made 29 decisions alone, as you asked.</span><span class="status">Done</span></summary>
+<div class="proof"><p>They are in the decisions file. The Receipts row at the end of this page names it.</p></div></details>
+
+<details><summary><span>The Grok rules test waits for your sign-in.</span><span class="status waiting">Waiting</span></summary>
+<div class="proof"><p>Grok's own docs suggest that Grok needs the skills copy too. That is a guess until the test runs.</p></div></details>
+
+<details><summary><span>Pi and Hermes are not tested for now.</span><span class="status not-tested">Not tested</span></summary>
+<div class="proof"><p>Your word, 23 Dec. They stay installed. They are tested before the kit goes public.</p></div></details>
+</div>
+</div></section>
+
+<section id="next" class="band"><div class="in">
+<span class="tag">3 · What comes next</span>
+<h2>After your sign-in and two screenshots, I finish wave 1 and write the wave 2 plan</h2>
+<ol>
+<li>I run the rules test on Grok. If it fails, the installer makes a thin copy for Grok, and the setup guide says so.</li>
+<li>I read your two sidebar screenshots. They decide how the agent team opens in each app.</li>
+<li>I write the wave 2 plan page in your 10-part shape and send it for your yes. Its main jobs are the shared rules file, the skills and the git key guard. It also has the plan builder, and the 66 notes with names removed and audited.</li>
+<li>A fresh window checks wave 1 at the minimum level. Then I fill in the size record in the plan.</li>
+</ol>
+<p>Rules I keep: no deletes, no push to GitHub, no container or test database without asking, and the kit stays private.</p>
+</div></section>
+
+<section id="need" class="band"><div class="in">
+<span class="tag">4 · What I need from you</span>
+<h2>Three steps close wave 1: sign in to Grok, then send me two sidebar screenshots</h2>
+<p>About 10 minutes. Step 1 works from your phone now. Steps 2 and 3 need the Mac. One reply with both screenshots is enough.</p>
+
+<div class="ask"><h3>1. Sign in to Grok (works from your phone)</h3>
+<p class="do">Open the sign-in link that I sent in the chat. Sign in with your Grok account. Then send me this reply:</p>
+<pre class="paste">I have signed in to Grok. Run the Grok rules test.</pre>
+<p class="see">The sign-in page says that you are signed in. I then run the test and send you its table in about 2 minutes.</p></div>
+
+<div class="ask"><h3>2. Claude app: the sidebar test (at the desk)</h3>
+<p class="do">Open the Claude desktop app and go to Code. Pick the folder <code>agentic-engineering-kit</code> in your home folder. Paste this:</p>
+<pre class="paste">Suggest two separate tasks that I can start as their own sessions.
+Task A: count the files in the plans folder and reply with the number.
+Task B: reply with the first line of the plan.
+Do not start them yourself.</pre>
+<p class="do">Click "Start" on each suggested task. Then take a screenshot of the left sidebar.</p>
+<p class="see">Two suggested tasks, each with a "Start" button. The screenshot shows whether the two new sessions sit under the first one.</p></div>
+
+<div class="ask"><h3>3. ChatGPT app: the sidebar test (at the desk)</h3>
+<p class="do">Open the ChatGPT desktop app, go to Codex, and pick the same folder. Paste this:</p>
+<pre class="paste">Start two subagents in parallel.
+Subagent one replies only with the word ALPHA.
+Subagent two replies only with the word BRAVO.
+Then report both replies.</pre>
+<p class="do">If it asks for approval, approve. Take a screenshot that shows the two agent threads. Send both screenshots in one message.</p>
+<p class="see">The chat shows two helpers start and finish. The lead reports ALPHA and BRAVO.</p></div>
+
+<details class="receipts"><summary>Receipts</summary>
+<ul>
+<li>Kit: <code>~/agentic-engineering-kit/</code> (local only, branch main, 1 commit)</li>
+<li>Private-data scan: <code>&lt;sources folder&gt;/scan_private.py</code>, its allow-list <code>scan_allow.json</code> and its name list (owner-only)</li>
+<li>Rules test: <code>&lt;sources folder&gt;/rules_test.py</code>; runs in <code>rules-test-runs/</code></li>
+<li>Decisions: <code>&lt;sources folder&gt;/wave1-decisions.md</code></li>
+<li>Versions: Codex command line 0.179.0 · Pi 1.11.0 · Grok 2.0.25 · gitleaks 8.30.1 · ChatGPT app 26.1212</li>
+</ul></details>
+</div></section>

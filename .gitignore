@@ -8,3 +8,5 @@ __pycache__/
 .env
 .env.*
 !.env.example
+# Agent team notes (the agent-team skill keeps them here; they stay on this computer)
+.team/

@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.agents/skills/handoff/scripts/handoff_nudge.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
