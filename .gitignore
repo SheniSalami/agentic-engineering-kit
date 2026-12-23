@@ -1,0 +1,6 @@
+# Claude app worktrees (made inside the kit by the Claude desktop app)
+.claude/worktrees/
+# Test caches
+.pytest_cache/
+__pycache__/
+*.pyc

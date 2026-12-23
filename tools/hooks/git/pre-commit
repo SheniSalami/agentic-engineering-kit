@@ -1,0 +1,9 @@
+#!/bin/sh
+# The kit's commit hook. Turn it on once: git config core.hooksPath tools/hooks/git
+# It refuses a commit that holds a key, or a pointer skill that differs from its shared skill.
+root="$(git rev-parse --show-toplevel)" || exit 1
+cd "$root" || exit 1
+py=python3
+command -v python3 >/dev/null 2>&1 || py=python
+"$py" tools/hooks/key_guard.py --staged || exit 1
+"$py" tools/pointer_skills.py check >/dev/null || { "$py" tools/pointer_skills.py check; exit 1; }
