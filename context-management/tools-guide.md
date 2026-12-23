@@ -28,4 +28,4 @@ The guide names six tools that go into every build:
 - Seven steps for the agent to choose a stack: hard limits, groups of tools with one default pick each, cost rules, fitting the tools to the person, how to build it, and how to write the plan as one page.
 - The full tool list, in groups: databases and storage, AI models, AI building blocks, and more.
 
-made by Sheni Salami, Icarus Growth
+The guide is the kit author's own public page (see the credit in AGENTS.md).
