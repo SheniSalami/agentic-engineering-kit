@@ -27,7 +27,7 @@ Sheni's words, 18 December 2026:
 - "One-click just means they can drop the link to the GitHub repo into whatever coding system they have, and it installs absolutely everything."
 - "As long as everything is geared towards agents.md as opposed to Claude.md, or agents files as opposed to Claude files, that's what's ideal."
 - "My current version of a plan is the go-to version of a plan, and I've iterated on it for the past 12 months, so we are not leaving its shape."
-- "A 72-hour build should have no more than three waves."
+- "A 72-hour build should have no more than three waves." (18 Dec). Changed on 23 Dec: a person's first build has two waves at most, because each wave took one full day.
 - "Minimum is actually what I want as opposed to maximum."
 - Done means "the app's live on the internet, a real person signs in, the person can do the main job of the app, and bugs that would crash the app or make the core functions of the app unusable beyond the first 5 to 10 users are completely eliminated, and edge cases have been tested."
 
@@ -60,7 +60,7 @@ How the finished kit works for a new person, from the first paste to a live app.
 | 5 | The installer sets up for the answers: the links for their agent, team or no team, web or phone folders, the starter app | Code | tools/install.py |
 | 6 | Day 1: the person does the ideation interview, or pastes their notes, screenshots or a Lucid or Miro link | HITL | the ideation skill; the browser reads the board |
 | 7 | The agent writes a one-page brief and logs each gap as a question | LLM | the person's model (Claude, GPT or Grok) in their own agent, on their computer, following the ideation skill |
-| 8 | Day 2: the agent splits the build into three waves or fewer and writes the first plan in the 10-part shape, with "Questions for <their name>" | LLM | the person's model (Claude, GPT or Grok) in their own agent, on their computer, following the write-plan skill |
+| 8 | Day 2: the agent splits the build into two waves at most and writes the first plan in the 10-part shape, with "Questions for <their name>" | LLM | the person's model (Claude, GPT or Grok) in their own agent, on their computer, following the write-plan skill |
 | 9 | The plan opens as an artifact, or as a Markdown file when the agent has no artifacts | Code | tools/plan_page.py |
 | 10 | The person says yes. The agent writes the handoff note and tells them to open a fresh window | HITL | the write-plan skill |
 | 11 | The builder builds the cards: one agent on the $18 plan, the agent team on $90 or more | LLM | the person's model (Claude, GPT or Grok) in their own agent, on their computer: the agent-team skill, or one window |
@@ -128,7 +128,7 @@ Notes only (not must-hold): wording, the order of notes in the maps, the design 
 
 ## How it is checked
 
-The kit is built in three waves, the same limit the kit gives its users. Each card gets the minimum check: a grader in a fresh window, the tests, and pass, fail or could not check. The outside judge is named for each wave.
+The kit is built in three waves. A person's first build has two at most. Each card gets the minimum check: a grader in a fresh window, the tests, and pass, fail or could not check. The outside judge is named for each wave.
 
 - **Wave 1: proofs and the empty repo.**
   - A new local repo with a new git history.
