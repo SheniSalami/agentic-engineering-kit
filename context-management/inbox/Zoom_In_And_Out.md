@@ -5,7 +5,7 @@
 
 There are three levels. General: first principles and ideas from many fields, such as "do not spend more than you earn". Topical: the rules of this one field, practical and specific. Technical: the lines of code, the rows of a table, the exact steps. Technical work is slow and dense, and it is easy to get lost in it.
 
-When you are stuck in the detail, move up a level and ask what the detail is for. When a plan stays vague, move down a level and write the first real step. Most good app decisions are made at the topical level: what this kind of app needs, for this kind of user.
+The topical level is the right level for a practical problem in one field. Two ways help you change level: play the problem as a game, which helps you think at the topical level, and use the big mental models, for example treat a problem like a maths equation.
 
 Source: Sheni Salami, his own notes on thinking (undated)
 Trust: `source kept by the author, not public`

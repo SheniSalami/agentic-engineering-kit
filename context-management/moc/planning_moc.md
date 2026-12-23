@@ -18,7 +18,7 @@ not_for: how to check a card (read verification_moc); tables (read database_moc)
 - [[A_Definition_Of_Done_Compiles_To_A_Failing_Test_And_A_Typed_Question]]: turn each line of "done" into a test that can fail or a typed question; freeze it before the build
 
 **Waves**
-- [[Wave_Fan_Out_Orchestration]]: wave 0 freezes the contracts; each wave = parallel agents in own worktrees; merge between waves
+- [[Wave_Fan_Out_Orchestration]]: a contract step (not a wave) freezes the contracts; each wave = parallel agents in own worktrees; merge between waves
 
 **Tools**
 - [[Choose_The_Tool_By_The_Constraint_That_Cannot_Move]]: filter tools by the one constraint that cannot move, then compare features

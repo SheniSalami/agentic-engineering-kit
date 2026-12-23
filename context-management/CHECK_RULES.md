@@ -5,7 +5,8 @@ The notes behind each rule: [[check_rules_moc]]. These rules are the author's, m
 
 Words used here:
 - A card is one piece of planned work with its own check.
-- A minimum check is one fresh grader, the card's tests, and one result: pass, fail or could not check.
+- A minimum check: "Each card gets the minimum check: a grader in a fresh window, the tests, and pass, fail or could not check." (the kit's first plan, plans/2026-12-18-agentic-engineering-kit.md, "How it is checked")
+- Rule B's "no fresh checkers" means no extra checkers and no rounds beyond that one grader. (The Lead's reading, 23 December 2026.)
 - A maximum check adds fresh checkers, a free hunt (a search for new safety holes, with faults planted in a copy) and repeat rounds until green.
 - The lead is the agent window that runs the plan. The person is the human who owns the app.
 
