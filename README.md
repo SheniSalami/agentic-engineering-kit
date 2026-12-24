@@ -73,6 +73,7 @@ Credit: see AGENTS.md.
 
 The newest version is at the top. The number is also in the `VERSION` file.
 
+- **v0.1.3** (24 Dec 2026): The GitHub checks run Python 3.9 on Ubuntu 24.04 and on an Intel Mac, because the newest Ubuntu and the Apple-chip Macs have no Python 3.9. The newest Python runs on the newest systems.
 - **v0.1.2** (24 Dec 2026): Checks on GitHub for each push to main and each pull request: every test on Linux and macOS with Python 3.9 and the newest Python, gitleaks on the full history, and a check that VERSION goes up and this log has its line. One command runs every check: `tools/run_all_checks.py`.
 - **v0.1.1** (24 Dec 2026): The kit's own two plans moved to `kit-examples/plans/`. `plans/` now starts empty and is yours. Found in the first real build.
 - **v0.1.0** (24 Dec 2026): First public version. Shared rules file, eight skills, key guard and commit hook, plan builder, guards, check rules A to J, 70 notes, design kit.
