@@ -15,6 +15,7 @@ One wave takes about one full day.
 | `.claude/skills/` | Small pointer skills. Each one tells Claude Code to read the shared skill. A tool makes them. Do not edit them by hand. |
 | `tools/` | The pointer tool, the plan page builder, the plan checks and the design checks. |
 | `tools/hooks/` | The key guard, the maximum-round guard, the plan-window guard and the git commit hook. |
+| `.github/workflows/` | The checks GitHub runs on each push to main and each pull request. |
 | `context-management/` | The notes folder. It holds the check rules A to J, 70 notes, the maps and the audit of the notes. |
 | `design/` | The design kit: one design file, 15 generic parts, recipes, a gallery and two checks. |
 | `plans/` | Your own plans. It starts empty. |
@@ -29,6 +30,10 @@ The tools use only the Python standard library.
    `git config core.hooksPath tools/hooks/git`
 2. Make the pointer skills:
    `python3 tools/pointer_skills.py make`
+
+Run every test and check with one command:
+`python3 tools/run_all_checks.py`
+GitHub runs the same checks on each push to main (`.github/workflows/ci.yml`).
 
 gitleaks is optional.
 It is a second judge for keys in your files.
@@ -68,5 +73,6 @@ Credit: see AGENTS.md.
 
 The newest version is at the top. The number is also in the `VERSION` file.
 
+- **v0.1.2** (24 Dec 2026): Checks on GitHub for each push to main and each pull request: every test on Linux and macOS with Python 3.9 and the newest Python, gitleaks on the full history, and a check that VERSION goes up and this log has its line. One command runs every check: `tools/run_all_checks.py`.
 - **v0.1.1** (24 Dec 2026): The kit's own two plans moved to `kit-examples/plans/`. `plans/` now starts empty and is yours. Found in the first real build.
 - **v0.1.0** (24 Dec 2026): First public version. Shared rules file, eight skills, key guard and commit hook, plan builder, guards, check rules A to J, 70 notes, design kit.
