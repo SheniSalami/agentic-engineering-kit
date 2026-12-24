@@ -1,0 +1,65 @@
+# Agentic Engineering Kit
+
+This kit helps a person go from an idea to a live app in 72 hours.
+The person builds the app with an AI coding agent.
+A person's first build with the kit has two waves at most.
+One wave takes about one full day.
+
+## What is in the kit
+
+| Path | What it is |
+|---|---|
+| `AGENTS.md` | The shared rules. Every agent reads this file. |
+| `CLAUDE.md` | One line: `@AGENTS.md`. Claude Code reads the shared rules through it. |
+| `.agents/skills/` | The eight shared skills: agent-team, be-ambitious, handoff, ideation, verification, wave-report, write-plan, zettel. |
+| `.claude/skills/` | Small pointer skills. Each one tells Claude Code to read the shared skill. A tool makes them. Do not edit them by hand. |
+| `tools/` | The pointer tool, the plan page builder, the plan checks and the design checks. |
+| `tools/hooks/` | The key guard, the maximum-round guard, the plan-window guard and the git commit hook. |
+| `context-management/` | The notes folder. It holds the check rules A to J, 70 notes, the maps and the audit of the notes. |
+| `design/` | The design kit: one design file, 15 generic parts, recipes, a gallery and two checks. |
+| `plans/` | The kit's own two plans. They show what a finished plan looks like. |
+
+## Setup in a new copy
+
+You need Python 3.9 or newer.
+The tools use only the Python standard library.
+
+1. Turn on the commit hook once:
+   `git config core.hooksPath tools/hooks/git`
+2. Make the pointer skills:
+   `python3 tools/pointer_skills.py make`
+
+gitleaks is optional.
+It is a second judge for keys in your files.
+The key guard in the commit hook runs without it.
+
+## Start your build
+
+1. Move the kit's two plans out of `plans/`. Your own plans go there.
+2. Ask the agent for the ideation interview. It writes a one-page brief of your idea.
+3. Ask the agent for a plan. It uses the write-plan skill.
+4. Read the plan. Say yes only when it is right. The build starts in a fresh window.
+
+## A warning about skill names
+
+You can have a personal Claude skill with the same name as a kit skill (for example "handoff").
+Then Claude uses your skill and hides the kit's skill.
+Rename one of the two skills.
+
+## Not in v0.1 yet
+
+- An installer.
+- A starter app.
+- A local board.
+
+The kit is not tested with Grok, Pi or Hermes.
+
+## Licences
+
+Outside work in the kit keeps its own licence.
+
+- The verification skill: Lauren Tan, MIT (`.agents/skills/verification/LICENSE`).
+- The be-ambitious skill: Dan McAteer, MIT (`.agents/skills/be-ambitious/LICENSE`).
+- The design kit's bundled packages: see `design/THIRD-PARTY.md`.
+
+Credit: see AGENTS.md.
