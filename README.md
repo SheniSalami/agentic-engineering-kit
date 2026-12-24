@@ -17,7 +17,8 @@ One wave takes about one full day.
 | `tools/hooks/` | The key guard, the maximum-round guard, the plan-window guard and the git commit hook. |
 | `context-management/` | The notes folder. It holds the check rules A to J, 70 notes, the maps and the audit of the notes. |
 | `design/` | The design kit: one design file, 15 generic parts, recipes, a gallery and two checks. |
-| `plans/` | The kit's own two plans. They show what a finished plan looks like. |
+| `plans/` | Your own plans. It starts empty. |
+| `kit-examples/plans/` | The kit's own two plans. They show what a finished plan looks like. |
 
 ## Setup in a new copy
 
@@ -35,10 +36,9 @@ The key guard in the commit hook runs without it.
 
 ## Start your build
 
-1. Move the kit's two plans out of `plans/`. Your own plans go there.
-2. Ask the agent for the ideation interview. It writes a one-page brief of your idea.
-3. Ask the agent for a plan. It uses the write-plan skill.
-4. Read the plan. Say yes only when it is right. The build starts in a fresh window.
+1. Ask the agent for the ideation interview. It writes a one-page brief of your idea.
+2. Ask the agent for a plan. It uses the write-plan skill.
+3. Read the plan. Say yes only when it is right. The build starts in a fresh window.
 
 ## A warning about skill names
 
@@ -63,3 +63,10 @@ The kit is under the MIT licence (`LICENSE`). Outside work in the kit keeps its 
 - The design kit's bundled packages: see `design/THIRD-PARTY.md`.
 
 Credit: see AGENTS.md.
+
+## Version log
+
+The newest version is at the top. The number is also in the `VERSION` file.
+
+- **v0.1.1** (24 Dec 2026): The kit's own two plans moved to `kit-examples/plans/`. `plans/` now starts empty and is yours. Found in the first real build.
+- **v0.1.0** (24 Dec 2026): First public version. Shared rules file, eight skills, key guard and commit hook, plan builder, guards, check rules A to J, 70 notes, design kit.
