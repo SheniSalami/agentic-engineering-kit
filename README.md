@@ -56,7 +56,7 @@ The kit is not tested with Grok, Pi or Hermes.
 
 ## Licences
 
-Outside work in the kit keeps its own licence.
+The kit is under the MIT licence (`LICENSE`). Outside work in the kit keeps its own licence.
 
 - The verification skill: Lauren Tan, MIT (`.agents/skills/verification/LICENSE`).
 - The be-ambitious skill: Dan McAteer, MIT (`.agents/skills/be-ambitious/LICENSE`).
