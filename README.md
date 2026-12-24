@@ -73,6 +73,7 @@ Credit: see AGENTS.md.
 
 The newest version is at the top. The number is also in the `VERSION` file.
 
+- **v0.1.9** (24 Dec 2026): The agent-team skill checks the running sessions before it suggests member names, and never suggests a name already in use. Found in the first real build.
 - **v0.1.8** (24 Dec 2026): The write-plan skill's handoff checks whether a starter template (for example create-expo-app) writes its own rules file for agents. Where that file and the plan disagree, the plan wins, and every agent is told. Found in the first real build.
 - **v0.1.7** (24 Dec 2026): On GitHub, the phone check tests fail when Chrome is missing (on your computer they still skip). The one-command check shows when a step skipped.
 - **v0.1.6** (24 Dec 2026): Table cells on plan pages break long words with no spaces (like file paths), so a path no longer makes the table wider than a phone screen. Found in the first real build.

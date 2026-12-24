@@ -37,7 +37,7 @@ When the mode is not clear, use `one-agent` and say why. Never start more sessio
 The person often dictates. Work out what they mean. Do not ask them to say it again. Use the app's pick-one question tool for every choice, or plain numbered options.
 
 **Set up** (no `.team/TEAM.md` yet)
-1. Pick the mode (above). Suggest roles: Builder and Checker for a first build. Ask for a name for each member, with three suggestions each. Names use letters only and are unique.
+1. Pick the mode (above). Suggest roles: Builder and Checker for a first build. Ask for a name for each member, with three suggestions each. Names use letters only and are unique. Before you suggest names, list the sessions that run now (in Claude Code, the ListAgents tool) and never suggest a name already in use: messages go by name, and a shared name can reach the wrong window.
 2. Write `.team/TEAM.md`, the department file and one note per member from `templates/handoff.md`. Make sure `.gitignore` lists `.team/`.
 3. Run the check. Fix every FAIL.
 
