@@ -33,6 +33,8 @@ Ask one question at a time, with the app's pick-one question tool when it has on
 7. How should it look and feel? Apps, colours or words they like. (The kit's design kit gives the parts; this answer picks the mood.)
 8. Anything else you want me to know?
 
+Before you ask the person to pick a technical option (a build route, a tool, a service), explain each option in very simple words: what it is, compared to an everyday thing; what it means for them (cost, time, what they can and cannot do); and why you recommend one. Never ask them to pick between names they may not know.
+
 When the person says "just get started", or does not answer: stop asking. Write the best assumption and log it as a question (step 3).
 
 ## 3. Write the brief
