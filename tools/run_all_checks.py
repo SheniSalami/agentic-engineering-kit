@@ -52,7 +52,8 @@ def main(argv):
         p = subprocess.run(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                            universal_newlines=True)
         if p.returncode == 0:
-            print("PASS  %s" % name)
+            skipped = [l for l in p.stdout.splitlines() if l.startswith("skip")]
+            print("PASS  %s%s" % (name, "  (" + skipped[0] + ")" if skipped else ""))
         else:
             bad += 1
             print("FAIL  %s (exit %d)" % (name, p.returncode))

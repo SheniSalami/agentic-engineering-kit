@@ -73,6 +73,7 @@ Credit: see AGENTS.md.
 
 The newest version is at the top. The number is also in the `VERSION` file.
 
+- **v0.1.7** (24 Dec 2026): On GitHub, the phone check tests fail when Chrome is missing (on your computer they still skip). The one-command check shows when a step skipped.
 - **v0.1.6** (24 Dec 2026): Table cells on plan pages break long words with no spaces (like file paths), so a path no longer makes the table wider than a phone screen. Found in the first real build.
 - **v0.1.5** (24 Dec 2026): The phone check no longer counts parts inside a box that scrolls sideways (like a wide table's box). Before, every plan page failed it, the kit's own example too. It still fails on page sideways scroll and on any other part past the edge. Found in the first real build.
 - **v0.1.4** (24 Dec 2026): The ideation skill explains each technical option in very simple words (an everyday comparison, what it means for the person, why one is recommended) before the person picks. Found in the first real build.

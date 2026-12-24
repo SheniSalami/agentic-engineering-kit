@@ -4,7 +4,9 @@
     python3 .agents/skills/wave-report/scripts/test_phone_check.py
 
 With no Chrome on this computer, the tests are skipped (exit 0, one skip line).
+In CI (CI=true) a missing Chrome is a fail.
 """
+import os
 import subprocess
 import sys
 import tempfile
@@ -29,8 +31,12 @@ CASES = [
 
 def main():
     if not phone_check.find_chrome(None):
+        if os.environ.get("CI") == "true":  # GitHub sets CI=true: there a missing Chrome is a fail, not a skip
+            print("FAIL  phone check tests: Chrome not found in CI")
+            return 1
         print("skip  phone check tests: Chrome not found")
         return 0
+    print("Chrome: %s" % phone_check.find_chrome(None))
     bad = 0
     with tempfile.TemporaryDirectory() as tmp:
         for i, (name, html, want) in enumerate(CASES):
