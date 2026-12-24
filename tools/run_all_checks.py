@@ -32,6 +32,7 @@ STEPS = [
     ("ideation skill tests", [PY, "-m", "unittest", "discover", "-s", ".agents/skills/ideation/tests"]),
     ("agent-team skill tests", [PY, "-m", "unittest", "discover", "-s", ".agents/skills/agent-team/tests"]),
     ("wave-report skill self-test", [PY, ".agents/skills/wave-report/scripts/self_test.py"]),
+    ("wave-report phone check tests (need Chrome)", [PY, ".agents/skills/wave-report/scripts/test_phone_check.py"]),
     ("handoff skill tests", [PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", ".agents/skills/handoff/tests"]),
 ]
 

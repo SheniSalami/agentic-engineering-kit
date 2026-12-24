@@ -7,7 +7,9 @@ Usage:
 For each width (390 px and 1280 px) and each mode (light and dark), it opens a copy of the
 page with every row open, measures the page width, and saves a screenshot of the page with
 the rows closed. It FAILS when the page is wider than the window (sideways scroll), or
-when any element sticks out past the edge (hidden or clipped text).
+when any element sticks out past the edge (hidden or clipped text). An element inside a box
+that scrolls sideways (overflow-x auto or scroll, like a wide table's wrapper) is not counted;
+the box itself is.
 Read the screenshots yourself: this script proves the width, not the look.
 
 Python 3.9, standard library. The page loads no outside files, and Chrome runs with its
@@ -39,7 +41,17 @@ f.onload = function () {
   var d = f.contentDocument;
   if (%(measure)s) { d.querySelectorAll('details').forEach(function (x) { x.open = true; }); }
   var cw = d.documentElement.clientWidth, out = 0;
+  // An element inside a box that scrolls sideways (overflow-x auto or scroll, like a wide
+  // table's wrapper) is built to scroll there: it is not counted. The box itself is.
+  function inScrollBox(e) {
+    for (var a = e.parentElement; a && a !== d.body; a = a.parentElement) {
+      var o = d.defaultView.getComputedStyle(a).overflowX;
+      if (o === 'auto' || o === 'scroll') { return true; }
+    }
+    return false;
+  }
   d.querySelectorAll('body *').forEach(function (e) {
+    if (inScrollBox(e)) { return; }
     var r = e.getBoundingClientRect();
     if (r.width > 0 && (r.right > cw + 1 || r.left < -1)) { out += 1; }
   });

@@ -73,6 +73,7 @@ Credit: see AGENTS.md.
 
 The newest version is at the top. The number is also in the `VERSION` file.
 
+- **v0.1.5** (24 Dec 2026): The phone check no longer counts parts inside a box that scrolls sideways (like a wide table's box). Before, every plan page failed it, the kit's own example too. It still fails on page sideways scroll and on any other part past the edge. Found in the first real build.
 - **v0.1.4** (24 Dec 2026): The ideation skill explains each technical option in very simple words (an everyday comparison, what it means for the person, why one is recommended) before the person picks. Found in the first real build.
 - **v0.1.3** (24 Dec 2026): The GitHub checks run Python 3.9 on Ubuntu 24.04 and on an Intel Mac, because the newest Ubuntu and the Apple-chip Macs have no Python 3.9. The newest Python runs on the newest systems.
 - **v0.1.2** (24 Dec 2026): Checks on GitHub for each push to main and each pull request: every test on Linux and macOS with Python 3.9 and the newest Python, gitleaks on the full history, and a check that VERSION goes up and this log has its line. One command runs every check: `tools/run_all_checks.py`.
