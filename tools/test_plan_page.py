@@ -59,6 +59,9 @@ def named(md, name):
     return md.replace("Ana", name)
 
 
+LONG_PATH = "app/src/screens/plans/PlanDetailScreenWithHybridDataView.tsx"  # 60 characters, no spaces
+
+
 def run(md, name="Ana", extra=(), raw=None):
     """Run the tool on a copy. Returns (exit code, stderr, page text or None, temp folder path)."""
     with tempfile.TemporaryDirectory() as d:
@@ -83,6 +86,7 @@ def main():
     approved_old = drop(good, "Bottom line").replace("Status: PLAN for Ana's yes", "Status: APPROVED", 1)
     decomposed = unicodedata.normalize("NFD", "Zoë")  # the same name, typed with a separate accent mark
     template = open(TEMPLATE, encoding="utf-8").read()
+    long_path = good.replace("## Context\n", "## Context\n\n| Step | Where |\n|---|---|\n| Save | " + LONG_PATH + " |\n", 1)
 
     # (name, plan text, --name, extra args, want exit, text stderr must hold, check on the page or None)
     cases = [
@@ -128,6 +132,8 @@ def main():
         ("--check writes nothing", good, "Ana", ("--check",), 0, "", lambda p: p is None),
         ("--out writes the named file", good, "Ana", ("--out", "page.html"), 0, "", lambda p: p is not None),
         ("the page loads nothing from outside", good, "Ana", (), 0, "", lambda p: not re.search(r"<link\b|\bsrc=|@import|url\(", p)),
+        ("a long path with no spaces in a table cell can wrap", long_path, "Ana", (), 0, "",
+         lambda p: re.search(r"th,td\{[^}]*overflow-wrap:anywhere", p) is not None and "<td>" + LONG_PATH + "</td>" in p),
         ("the page holds no folder path", good, "Ana", (), 0, "", None),  # checked below
         ("a missing file is refused", good, "Ana", (), 2, "not found", None),  # run below
     ]

@@ -326,7 +326,7 @@ blockquote.callout-warn{border-left-color:var(--orange);background:var(--tint-or
   border-radius:10px;background:var(--panel);}
 table{border-collapse:collapse;width:100%;font-size:.9rem;}
 th,td{text-align:left;padding:11px 15px;border-bottom:1px solid var(--line);
-  vertical-align:top;}
+  vertical-align:top;overflow-wrap:anywhere;}
 th{font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.11em;
   text-transform:uppercase;color:var(--mute2);white-space:nowrap;
   background:var(--panel2);}
