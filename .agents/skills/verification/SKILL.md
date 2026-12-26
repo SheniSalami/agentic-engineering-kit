@@ -23,7 +23,7 @@ The lead agent does this when a card or a wave is built. The builder never check
 
 1. Read `LESSONS.md`, the check rules in `context-management/CHECK_RULES.md`, and the plan. Find the card's `Touched by` line. No line: stop and ask the lead to add it (rule A).
 2. Split a mixed card first (rule C).
-3. Start a fresh window or a fresh helper as the grader. Give it only the thing to check and how to judge it: the card's acceptance criteria, its tests, its outside judges from the plan's "How it is checked", and the `verify-<app>` skill. Never give it the builder's reasons or its own opinion of the work. Every grader brief also says: "Make each copy with `mktemp -d -t kit-copy-XXXXXX`. Delete only inside your own kit-copy folders; the delete guard refuses every other delete."
+3. Start a fresh window or a fresh helper as the grader. Give it only the thing to check and how to judge it: the card's acceptance criteria, its tests, its outside judges from the plan's "How it is checked", and the `verify-<app>` skill. Never give it the builder's reasons or its own opinion of the work. Every grader brief also says: "Before any delete, say in plain words what it removes, from where, and whether it can be undone."
 4. The grader runs each test and each check itself, and keeps the raw output.
 5. The grader gives one answer per criterion: **pass**, **fail** (with the output that shows it) or **could not check** (with the reason). What fails a card is in `LESSONS.md` ("What fails a card").
 6. A fail: follow rules E to H before any new round. A card that failed twice gets no third round before the person hears why (rule F).

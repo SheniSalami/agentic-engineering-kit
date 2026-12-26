@@ -28,7 +28,6 @@ STEPS = [
     ("plan page tests", [PY, "tools/test_plan_page.py"]),
     ("plan window guard tests", [PY, "tools/hooks/test_plan_window_guard.py"]),
     ("maximum round guard tests", [PY, "tools/hooks/test_max_round_guard.py"]),
-    ("delete guard tests", [PY, "tools/hooks/test_delete_guard.py"]),
     ("zettel skill tests", [PY, "-m", "unittest", "discover", "-s", ".agents/skills/zettel/tests"]),
     ("ideation skill tests", [PY, "-m", "unittest", "discover", "-s", ".agents/skills/ideation/tests"]),
     ("agent-team skill tests", [PY, "-m", "unittest", "discover", "-s", ".agents/skills/agent-team/tests"]),

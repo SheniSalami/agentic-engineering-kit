@@ -15,6 +15,7 @@ This file is the shared rules file. Claude Code reads it through CLAUDE.md. Code
 8. Put each lesson and each rule in the notes folder (`context-management/`) with the zettel skill. Read `context-management/INDEX.md` before a change, then only the notes you need.
 9. Check each card at the minimum level, with the check rules A to J (`context-management/CHECK_RULES.md`) and the verification skill.
 10. Talk to the person in plain words: one fact per sentence, short sentences, common words.
+11. Before a command deletes anything (rm, git rm, git clean, git reset --hard, a database drop), tell the person in plain words what it removes, from where, and whether it can be undone.
 
 ## Skills
 

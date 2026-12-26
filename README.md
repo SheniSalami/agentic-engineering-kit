@@ -14,7 +14,7 @@ One wave takes about one full day.
 | `.agents/skills/` | The eight shared skills: agent-team, be-ambitious, handoff, ideation, verification, wave-report, write-plan, zettel. |
 | `.claude/skills/` | Small pointer skills. Each one tells Claude Code to read the shared skill. A tool makes them. Do not edit them by hand. |
 | `tools/` | The pointer tool, the plan page builder, the plan checks and the design checks. |
-| `tools/hooks/` | The key guard, the delete guard, the maximum-round guard, the plan-window guard and the git commit hook. |
+| `tools/hooks/` | The key guard, the maximum-round guard, the plan-window guard and the git commit hook. |
 | `.github/workflows/` | The checks GitHub runs on each push to main and each pull request. |
 | `context-management/` | The notes folder. It holds the check rules A to J, 70 notes, the maps and the audit of the notes. |
 | `design/` | The design kit: one design file, 15 generic parts, recipes, a gallery and two checks. |
@@ -73,6 +73,7 @@ Credit: see AGENTS.md.
 
 The newest version is at the top. The number is also in the `VERSION` file.
 
+- **v0.1.12** (26 Dec 2026): The delete guard is removed, and so is the rule that graders never delete. New shared rule 11: before any delete, the agent tells the person in plain words what it removes, from where, and whether it can be undone.
 - **v0.1.11** (26 Dec 2026): The delete guard. In Claude Code it refuses every delete by any agent (rm, find -delete, git rm, git clean, deletes inside a script on the command line, and any delete whose target it cannot see). The one allowlist: a folder named kit-copy-* in the system temp folder, made with `mktemp -d -t kit-copy-XXXXXX`, so a grader can clean up its own copies. Codex has no such hook.
 - **v0.1.10** (25 Dec 2026): Every grader brief says: never run rm or any delete, not even in a temp copy. Each planted fault gets a fresh copy in a new folder, and the lead cleans up. Found in the first real build.
 - **v0.1.9** (24 Dec 2026): The agent-team skill checks the running sessions before it suggests member names, and never suggests a name already in use. Found in the first real build.

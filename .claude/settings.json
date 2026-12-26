@@ -27,15 +27,6 @@
             "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/hooks/plan_window_guard.py"
           }
         ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/hooks/delete_guard.py"
-          }
-        ]
       }
     ],
     "Stop": [
